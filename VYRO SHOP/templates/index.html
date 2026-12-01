@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VYRO — Sport Gear</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+    <a href="/" class="brand-mark">VY<span>RO</span></a>
+    <nav class="top-nav">
+        <a href="#beranda">Beranda</a>
+        <a href="#produk">Katalog</a>
+        <a href="#keunggulan">Features</a>
+        <a href="#kontak">Kontak</a>
+    </nav>
+    <a href="#produk" class="cta-pill">Lihat Katalog</a>
+</header>
+
+<section class="split-hero" id="beranda">
+    <div class="hero-left">
+        <span class="eyebrow"><i class="fa-solid fa-fire-flame-curved"></i> KOLEKSI SPORTWEAR TERBARU</span>
+        <h1>Move With Power,<br><span>Play With Style!</span></h1>
+        <p class="hero-desc">
+            Tingkatkan performamu dengan perlengkapan olahraga berkualitas. Temukan kenyamanan, gaya, dan semangat baru dalam setiap gerakan bersama VYRO.
+        </p>
+
+        <div class="hero-cta-group">
+            <a href="#produk" class="cta-pill">Mulai Eksplorasi</a>
+            <a href="#keunggulan" class="ghost-link">Features VYRO →</a>
+        </div>
+
+        <div class="hero-stats">
+            <div>
+                <strong>06</strong>
+                <span>Produk Pilihan</span>
+            </div>
+            <div>
+                <strong>RED / BLK / WHT</strong>
+                <span>Signature Palette</span>
+            </div>
+            <div>
+                <strong>DAILY</strong>
+                <span>Active Ready</span>
+            </div>
+        </div>
+    </div>
+
+    {% if produk %}
+    <div class="hero-right">
+        <div class="spotlight-card">
+            <div class="spotlight-top">
+                <span id="spot-index">01 / {{ "%02d"|format(produk|length) }}</span>
+                <span id="spot-cat">{{ produk[0].kategori }}</span>
+            </div>
+
+            <div class="spotlight-stage">
+                <img id="spot-img" src="{{ url_for('static', filename=produk[0].gambar) }}" alt="{{ produk[0].nama }}">
+            </div>
+
+            <div class="spotlight-meta">
+                <div>
+                    <h2 id="spot-name">{{ produk[0].nama }}</h2>
+                    <p id="spot-price">Rp{{ "{:,.0f}".format(produk[0].harga).replace(",", ".") }}</p>
+                </div>
+                <a id="spot-link" href="{{ url_for('detail', id=produk[0].id) }}" class="square-btn" title="Lihat Detail">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </div>
+
+            <div class="switcher-tabs">
+                {% for item in produk %}
+                <button type="button"
+                        class="switch-btn {% if loop.first %}active{% endif %}"
+                        data-index="{{ '%02d'|format(loop.index) }} / {{ '%02d'|format(produk|length) }}"
+                        data-cat="{{ item.kategori }}"
+                        data-name="{{ item.nama }}"
+                        data-price="Rp{{ '{:,.0f}'.format(item.harga).replace(',', '.') }}"
+                        data-img="{{ url_for('static', filename=item.gambar) }}"
+                        data-url="{{ url_for('detail', id=item.id) }}">
+                    {{ '%02d'|format(loop.index) }} · {{ item.kategori }}
+                </button>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</section>
+
+<section class="lineup-section" id="produk">
+    <div class="section-header-row">
+        <div>
+            <span class="eyebrow">VYRO CATALOG</span>
+            <h2>Katalog Produk</h2>
+        </div>
+        <p class="section-sub">Klik kartu atau tombol detail untuk melihat spesifikasi lengkap dan pemesanan.</p>
+    </div>
+
+    <div class="lineup-grid">
+        {% for item in produk %}
+        <article class="lineup-card">
+            <div class="lineup-num">{{ '%02d'|format(loop.index) }}</div>
+            <a href="{{ url_for('detail', id=item.id) }}" class="lineup-thumb">
+                <img src="{{ url_for('static', filename=item.gambar) }}" alt="{{ item.nama }}">
+            </a>
+            <div class="lineup-info">
+                <span class="lineup-cat">{{ item.kategori }}</span>
+                <h3><a href="{{ url_for('detail', id=item.id) }}">{{ item.nama }}</a></h3>
+                <p class="lineup-desc">{{ item.deskripsi }}</p>
+            </div>
+            <div class="lineup-action">
+                <span class="lineup-price">Rp{{ "{:,.0f}".format(item.harga).replace(",", ".") }}</span>
+                <a href="{{ url_for('detail', id=item.id) }}" class="detail-pill">Detail</a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="standards-section" id="keunggulan">
+    <div class="section-header-row">
+        <div>
+            <span class="eyebrow">FEATURES</span>
+            <h2>More than just sportwear.</h2>
+            <p class="features-lead">Designed to support your movement, comfort, and confidence in every activity.</p>
+        </div>
+    </div>
+
+    <div class="standards-list">
+        <div class="standard-item">
+            <span>01</span>
+            <h3>Comfort in Every Move</h3>
+            <p>Produk dirancang dengan material nyaman dan fleksibel untuk mendukung berbagai aktivitas olahraga.</p>
+        </div>
+        <div class="standard-item">
+            <span>02</span>
+            <h3>Sporty dan Modern Design</h3>
+            <p>Menghadirkan desain modern dengan perpaduan warna khas VYRO yang bold, stylish, and timeless.</p>
+        </div>
+        <div class="standard-item">
+            <span>03</span>
+            <h3>Ready for Every Activity</h3>
+            <p>Pilihan perlengkapan olahraga yang cocok untuk workout, outdoor activities, maupun daily wear.</p>
+        </div>
+    </div>
+</section>
+
+<footer class="vyro-footer" id="kontak">
+    <div class="footer-container">
+        <div class="footer-left">
+            <div class="brand-mark">VY<span>RO</span></div>
+            <p>Move With Power, Play With Style!</p>
+        </div>
+
+        <div class="footer-right">
+            <a href="https://wa.me/6285717605447" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-whatsapp"></i> 0857-1760-5447
+            </a>
+            <a href="https://mail.google.com/mail/?view=cm&to=VyroSportwear@gmail.com&su=Tanya%20Produk%20VYRO" target="_blank" rel="noopener noreferrer">
+                <i class="fa-regular fa-envelope"></i> VyroSportwear@gmail.com
+            </a>
+        </div>
+    </div>
+    <div class="footer-copy">&copy; 2026 VYRO. All rights reserved.</div>
+</footer>
+
+<script>
+    const switchBtns = document.querySelectorAll('.switch-btn');
+    const spotIndex = document.getElementById('spot-index');
+    const spotCat = document.getElementById('spot-cat');
+    const spotName = document.getElementById('spot-name');
+    const spotPrice = document.getElementById('spot-price');
+    const spotImg = document.getElementById('spot-img');
+    const spotLink = document.getElementById('spot-link');
+
+    switchBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            switchBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            if (spotIndex) spotIndex.textContent = btn.dataset.index;
+            if (spotCat) spotCat.textContent = btn.dataset.cat;
+            if (spotName) spotName.textContent = btn.dataset.name;
+            if (spotPrice) spotPrice.textContent = btn.dataset.price;
+            if (spotImg) {
+                spotImg.src = btn.dataset.img;
+                spotImg.alt = btn.dataset.name;
+            }
+            if (spotLink) spotLink.href = btn.dataset.url;
+        });
+    });
+</script>
+
+</body>
+</html>
